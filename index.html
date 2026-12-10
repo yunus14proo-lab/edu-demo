@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduCore OS — O'quv Markazi Universal Ekotizimi (Demo)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between antialiased">
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-5 right-4 left-4 sm:left-auto sm:w-96 z-50 bg-slate-900 text-white px-4 py-3.5 rounded-2xl shadow-xl border border-slate-800 items-center gap-3">
+    <div class="w-8 h-8 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 font-bold">✓</div>
+    <div id="toast-msg" class="text-sm font-medium leading-snug"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center font-extrabold text-base shadow-sm">
+            E
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-extrabold text-slate-900 tracking-tight text-base">EduCore OS</span>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                Bir martalik litsenziya
+              </span>
+            </div>
+            <p class="text-[11px] text-slate-500">Oylik to'lovlarsiz universal o'quv markaz ekotizimi</p>
+          </div>
+        </div>
+      </div>
+
+      <nav class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 md:pb-0">
+        <button id="tab-admin" onclick="switchRole('admin')" class="role-btn px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition flex items-center gap-1.5 bg-indigo-600 text-white shadow-sm">
+          <span>📊</span> Web Admin &amp; Moliya
+        </button>
+        <button id="tab-teacher" onclick="switchRole('teacher')" class="role-btn px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition flex items-center gap-1.5 bg-slate-100 text-slate-600 hover:bg-slate-200/70">
+          <span>👨‍🏫</span> O'qituvchi Mini App
+        </button>
+        <button id="tab-student" onclick="switchRole('student')" class="role-btn px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition flex items-center gap-1.5 bg-slate-100 text-slate-600 hover:bg-slate-200/70">
+          <span>🎓</span> O'quvchi Mini App
+        </button>
+        <button id="tab-parent" onclick="switchRole('parent')" class="role-btn px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition flex items-center gap-1.5 bg-slate-100 text-slate-600 hover:bg-slate-200/70">
+          <span>👨‍👩‍👧</span> Ota-ona Mini App
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 space-y-6">
+
+    <!-- 1. ADMIN -->
+    <section id="panel-admin" class="role-panel space-y-6">
+      <div class="rounded-3xl bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white p-6 sm:p-8 shadow-lg">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div class="space-y-2 max-w-xl">
+            <div class="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1 rounded-full bg-white/10 text-indigo-200 border border-white/10">
+              <span>∞</span> Cheklovsiz o'quvchilar &bull; $0 oylik abonent to'lovi
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Direktor va Moliya Boshqaruv Paneli</h1>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Barcha filiallar, lidlar voronkasi, o'qituvchilarning avtomatik KPI oyligi va AI ogohlantirishlari bitta oynada.
+            </p>
+          </div>
+          <button onclick="openLeadModal()" class="self-start sm:self-center bg-indigo-500 hover:bg-indigo-400 text-white font-semibold text-sm px-5 py-3 rounded-2xl shadow-md transition active:scale-95">
+            + Yangi lid qo'shish
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-sm">
+          <p class="text-xs font-medium text-slate-500">Faol o'quvchilar</p>
+          <p id="kpi-students" class="text-2xl font-extrabold text-slate-900 mt-1">347</p>
+          <span class="inline-block mt-2 text-[11px] font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md">+18 ta shu oy</span>
+        </div>
+        <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-sm">
+          <p class="text-xs font-medium text-slate-500">Oylik tushum (Kassa)</p>
+          <p id="kpi-revenue" class="text-2xl font-extrabold text-slate-900 mt-1">48 500 000 so'm</p>
+          <span class="inline-block mt-2 text-[11px] font-semibold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-md">94% to'langan</span>
+        </div>
+        <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-sm">
+          <p class="text-xs font-medium text-slate-500">Ustoz oyligi (Avto-KPI)</p>
+          <p id="kpi-salary" class="text-2xl font-extrabold text-slate-900 mt-1">6 450 000 so'm</p>
+          <span class="inline-block mt-2 text-[11px] font-semibold text-amber-600 bg-amber-50 px-2 py-0.5 rounded-md">Jonli hisoblanmoqda</span>
+        </div>
+        <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-sm">
+          <p class="text-xs font-medium text-slate-500">AI Retention nazorati</p>
+          <p id="kpi-risk" class="text-2xl font-extrabold text-rose-600 mt-1">1 ta</p>
+          <span class="inline-block mt-2 text-[11px] font-semibold text-rose-600 bg-rose-50 px-2 py-0.5 rounded-md">2+ dars qoldirgan</span>
+        </div>
+      </div>
+
+      <!-- Retention & Leads -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm space-y-4">
+          <div>
+            <h2 class="font-bold text-slate-900 text-base">🤖 AI Smart Retention Ogohlantirishlari</h2>
+            <p class="text-xs text-slate-500">Ketib qolish xavfi bor o'quvchilarni tizim avtomatik aniqlaydi</p>
+          </div>
+          <div id="admin-students-list" class="space-y-3"></div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="font-bold text-slate-900 text-base">🎯 Lidlar Voronkasi (Instagram / Telegram)</h2>
+              <p class="text-xs text-slate-500">Yangi arizalarni 1 bosishda sinov darsiga o'tkazing</p>
+            </div>
+            <span id="leads-count-badge" class="text-xs font-bold bg-indigo-50 text-indigo-600 px-2.5 py-1 rounded-lg">2 ta lid</span>
+          </div>
+          <div id="admin-leads-list" class="space-y-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. TEACHER -->
+    <section id="panel-teacher" class="role-panel hidden max-w-md mx-auto">
+      <div class="bg-white rounded-[28px] border border-slate-200 shadow-xl overflow-hidden">
+        <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between">
+          <div>
+            <span class="text-[10px] uppercase tracking-wider text-indigo-300 font-bold">Telegram Mini App &bull; Ustoz</span>
+            <h2 class="text-base font-bold">Sardorbek Alimov (IELTS)</h2>
+          </div>
+          <div class="text-right">
+            <p class="text-[10px] text-slate-400">Jonli oylik</p>
+            <p id="teacher-salary-mini" class="text-sm font-extrabold text-emerald-400">6 450 000 so'm</p>
+          </div>
+        </div>
+
+        <div class="p-5 space-y-5">
+          <div class="p-3.5 rounded-2xl bg-indigo-50 border border-indigo-100 flex items-center justify-between">
+            <div>
+              <p class="text-xs font-bold text-indigo-950">Guruh: IELTS Intensive #4</p>
+              <p class="text-[11px] text-indigo-700">Bugun, 16:00 &bull; 2-xona</p>
+            </div>
+            <span class="text-xs font-bold bg-indigo-600 text-white px-2.5 py-1 rounded-xl">10 soniyalik jurnal</span>
+          </div>
+
+          <div class="space-y-2.5">
+            <p class="text-xs font-bold text-slate-500 uppercase tracking-wider">Davomat va Coin tarqatish</p>
+            <div id="teacher-students-list" class="space-y-2.5"></div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-900 text-white space-y-3">
+            <div class="flex items-center justify-between">
