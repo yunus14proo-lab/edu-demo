@@ -18,6 +18,7 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
+
 </head>
 <body class="min-h-screen flex flex-col justify-between antialiased">
 
@@ -48,16 +49,16 @@
       </div>
 
       <nav class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 md:pb-0">
-        <button id="tab-admin" onclick="switchRole('admin')" class="role-btn px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition flex items-center gap-1.5 bg-indigo-600 text-white shadow-sm">
+        <button id="tab-admin" type="button" data-role="admin" class="role-btn px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition flex items-center gap-1.5 bg-indigo-600 text-white shadow-sm">
           <span>📊</span> Web Admin &amp; Moliya
         </button>
-        <button id="tab-teacher" onclick="switchRole('teacher')" class="role-btn px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition flex items-center gap-1.5 bg-slate-100 text-slate-600 hover:bg-slate-200/70">
+        <button id="tab-teacher" type="button" data-role="teacher" class="role-btn px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition flex items-center gap-1.5 bg-slate-100 text-slate-600 hover:bg-slate-200/70">
           <span>👨‍🏫</span> O'qituvchi Mini App
         </button>
-        <button id="tab-student" onclick="switchRole('student')" class="role-btn px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition flex items-center gap-1.5 bg-slate-100 text-slate-600 hover:bg-slate-200/70">
+        <button id="tab-student" type="button" data-role="student" class="role-btn px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition flex items-center gap-1.5 bg-slate-100 text-slate-600 hover:bg-slate-200/70">
           <span>🎓</span> O'quvchi Mini App
         </button>
-        <button id="tab-parent" onclick="switchRole('parent')" class="role-btn px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition flex items-center gap-1.5 bg-slate-100 text-slate-600 hover:bg-slate-200/70">
+        <button id="tab-parent" type="button" data-role="parent" class="role-btn px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition flex items-center gap-1.5 bg-slate-100 text-slate-600 hover:bg-slate-200/70">
           <span>👨‍👩‍👧</span> Ota-ona Mini App
         </button>
       </nav>
@@ -80,7 +81,7 @@
               Barcha filiallar, lidlar voronkasi, o'qituvchilarning avtomatik KPI oyligi va AI ogohlantirishlari bitta oynada.
             </p>
           </div>
-          <button onclick="openLeadModal()" class="self-start sm:self-center bg-indigo-500 hover:bg-indigo-400 text-white font-semibold text-sm px-5 py-3 rounded-2xl shadow-md transition active:scale-95">
+          <button type="button" data-action="open-lead" class="self-start sm:self-center bg-indigo-500 hover:bg-indigo-400 text-white font-semibold text-sm px-5 py-3 rounded-2xl shadow-md transition active:scale-95">
             + Yangi lid qo'shish
           </button>
         </div>
@@ -163,3 +164,512 @@
 
           <div class="p-4 rounded-2xl bg-slate-900 text-white space-y-3">
             <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-indigo-300">✨ AI Uyga Vazifa va Test</span>
+              <button type="button" data-action="gen-hw" class="text-[11px] font-bold bg-indigo-600 hover:bg-indigo-500 px-3 py-1 rounded-lg transition">
+                Yangi tuzish
+              </button>
+            </div>
+            <p id="ai-homework-teacher" class="text-xs text-slate-300 leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. STUDENT -->
+    <section id="panel-student" class="role-panel hidden max-w-md mx-auto">
+      <div class="bg-white rounded-[28px] border border-slate-200 shadow-xl overflow-hidden">
+        <div class="bg-gradient-to-r from-indigo-600 to-violet-600 text-white p-5">
+          <span class="text-[10px] uppercase tracking-wider text-indigo-200 font-bold">Telegram Mini App &bull; O'quvchi</span>
+          <div class="flex items-center justify-between mt-1">
+            <div>
+              <h2 id="student-name-header" class="text-lg font-extrabold">Azizbek Rahimov</h2>
+              <p class="text-xs text-indigo-100">IELTS Intensive #4 &bull; Reyting: #2-o'rin</p>
+            </div>
+            <div class="bg-white/15 backdrop-blur px-3.5 py-2 rounded-2xl text-center border border-white/20">
+              <p class="text-[10px] text-indigo-100">Balans</p>
+              <p id="student-coins-header" class="text-base font-extrabold text-amber-300">140 🪙</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-5 space-y-5">
+          <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-900">📚 Bugungi uyga vazifa</span>
+              <span class="text-[11px] font-semibold text-indigo-600">+15 🪙 mukofot</span>
+            </div>
+            <p id="ai-homework-student" class="text-xs text-slate-600"></p>
+          </div>
+
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <p class="text-xs font-bold text-slate-500 uppercase tracking-wider">🛍 Ichki Do'kon (Market)</p>
+              <span class="text-[11px] text-slate-400">Coinlarga sovg'a oling</span>
+            </div>
+            <div id="student-market-grid" class="grid grid-cols-2 gap-2.5"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PARENT -->
+    <section id="panel-parent" class="role-panel hidden max-w-md mx-auto">
+      <div class="bg-white rounded-[28px] border border-slate-200 shadow-xl overflow-hidden">
+        <div class="bg-slate-900 text-white p-5">
+          <span class="text-[10px] uppercase tracking-wider text-emerald-400 font-bold">Telegram Mini App &bull; Ota-ona nazorati</span>
+          <h2 class="text-lg font-extrabold mt-1">Farzand: <span id="parent-child-name">Azizbek Rahimov</span></h2>
+          <p class="text-xs text-slate-400">Parol va alohida ilovasiz to'liq shaffof nazorat</p>
+        </div>
+
+        <div class="p-5 space-y-4">
+          <div class="grid grid-cols-2 gap-3">
+            <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200">
+              <p class="text-[11px] text-emerald-700 font-medium">Bugungi davomat</p>
+              <p id="parent-attendance" class="text-sm font-extrabold text-emerald-900 mt-0.5">Darsda qatnashdi ✓</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-indigo-50 border border-indigo-200">
+              <p class="text-[11px] text-indigo-700 font-medium">Darsdagi faollik</p>
+              <p id="parent-coins" class="text-sm font-extrabold text-indigo-900 mt-0.5">140 Coin yig'gan</p>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50 space-y-3">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-xs text-slate-500">Joriy hisob balansi</p>
+                <p id="parent-balance" class="text-xl font-extrabold text-rose-600">-150 000 so'm</p>
+              </div>
+              <span class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-600">
+                Kurs: 450 000 so'm/oy
+              </span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <button type="button" data-action="pay-click" class="py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-white font-bold text-xs shadow-sm transition active:scale-95">
+                Click orqali to'lash
+              </button>
+              <button type="button" data-action="pay-payme" class="py-2.5 rounded-xl bg-teal-500 hover:bg-teal-400 text-white font-bold text-xs shadow-sm transition active:scale-95">
+                Payme orqali to'lash
+              </button>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-2xl border border-dashed border-slate-300 text-xs text-slate-600 flex items-center justify-between">
+            <span>🧾 Oxirgi to'lov cheki (PDF)</span>
+            <button type="button" data-action="receipt" class="font-bold text-indigo-600 hover:underline">
+              Yuklab olish
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Lead Modal -->
+  <div id="lead-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-slate-900">Yangi lid qo'shish</h3>
+        <button type="button" data-action="close-lead" class="text-slate-400 hover:text-slate-600 font-bold">✕</button>
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label class="text-xs font-semibold text-slate-600">O'quvchi ismi</label>
+          <input id="lead-name" type="text" placeholder="Masalan: Jasur Karimov" class="w-full mt-1 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-indigo-500">
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-slate-600">Telefon raqami</label>
+          <input id="lead-phone" type="text" placeholder="+998 90 123 45 67" class="w-full mt-1 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-indigo-500">
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-slate-600">Yo'nalish</label>
+          <select id="lead-course" class="w-full mt-1 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-indigo-500">
+            <option>IELTS Intensive</option>
+            <option>Frontend / Telegram Bot</option>
+            <option>Matematika (Abituriyent)</option>
+          </select>
+        </div>
+      </div>
+      <button type="button" data-action="add-lead" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm transition">
+        Voronkaga qo'shish
+      </button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200/80 bg-white mt-10">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span>EduCore OS — O'quv markazlari uchun universal ekotizim (Demo)</span>
+      <a href="https://instagram.com/yunus.tma" target="_blank" rel="noopener" class="font-bold text-indigo-600 hover:text-indigo-500 transition">
+        Ishlab chiquvchi: @yunus.tma
+      </a>
+    </div>
+  </footer>
+
+  <script>
+(function () {
+  var state = {
+    role: 'admin',
+    totalRevenue: 48500000,
+    teacherSalary: 6450000,
+    aiHomework: 'IELTS Writing Task 2: "Technology makes education more accessible." Mavzu bo\'yicha 250 so\'zlik esse yozing va 5 ta yangi akademik ibora ishlating.',
+    students: [
+      { id: 1, name: 'Azizbek Rahimov', group: 'IELTS Intensive #4', balance: -150000, coins: 140, present: true, missed: 0 },
+      { id: 2, name: 'Madina Sobirova', group: 'IELTS Intensive #4', balance: 450000, coins: 195, present: true, missed: 0 },
+      { id: 3, name: 'Javohir Tursunov', group: 'General English B1', balance: 0, coins: 80, present: false, missed: 2 }
+    ],
+    leads: [
+      { id: 1, name: 'Dilshod Normatov', phone: '+998 91 455 12 10', course: 'IELTS Intensive', source: 'Instagram', status: 'Yangi ariza' },
+      { id: 2, name: 'Sevara Xolmatova', phone: '+998 93 778 90 11', course: 'IT / Web Dasturlash', source: 'Telegram', status: 'Sinov darsida' }
+    ],
+    marketItems: [
+      { id: 1, icon: '👕', title: 'EduCore Brend Futbolka', price: 250 },
+      { id: 2, icon: '🎫', title: 'Keyingi oyga 15% chegirma', price: 120 },
+      { id: 3, icon: '📘', title: 'IELTS Vocabulary Kitob', price: 90 },
+      { id: 4, icon: '☕', title: 'Markaz Kofe Vaucheri', price: 50 }
+    ]
+  };
+
+  function formatSum(amount) {
+    return String(amount).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + " so'm";
+  }
+
+  function showToast(msg) {
+    try {
+      var el = document.getElementById('toast');
+      var msgEl = document.getElementById('toast-msg');
+      if (!el || !msgEl) return;
+      msgEl.textContent = msg;
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(function () {
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+      }, 3000);
+    } catch (e) {}
+  }
+
+  function switchRole(role) {
+    if (!role) return;
+    state.role = role;
+    var panels = document.querySelectorAll('.role-panel');
+    for (var i = 0; i < panels.length; i++) {
+      panels[i].classList.add('hidden');
+    }
+    var targetPanel = document.getElementById('panel-' + role);
+    if (targetPanel) {
+      targetPanel.classList.remove('hidden');
+    }
+    var btns = document.querySelectorAll('.role-btn');
+    for (var j = 0; j < btns.length; j++) {
+      var bRole = btns[j].getAttribute('data-role');
+      if (bRole === role) {
+        btns[j].className = 'role-btn px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition flex items-center gap-1.5 bg-indigo-600 text-white shadow-sm';
+      } else {
+        btns[j].className = 'role-btn px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition flex items-center gap-1.5 bg-slate-100 text-slate-600 hover:bg-slate-200/70';
+      }
+    }
+    renderAll();
+  }
+
+  function toggleAttendance(id) {
+    for (var i = 0; i < state.students.length; i++) {
+      var st = state.students[i];
+      if (st.id === id) {
+        st.present = !st.present;
+        if (st.present) {
+          st.missed = Math.max(0, st.missed - 1);
+          state.teacherSalary += 25000;
+          showToast(st.name + " darsga keldi deb belgilandi (+25 000 so'm ustoz KPI)");
+        } else {
+          st.missed += 1;
+          state.teacherSalary -= 25000;
+          showToast(st.name + " kelmadi deb belgilandi. Ota-onaga bildirishnoma ketdi.");
+        }
+        renderAll();
+        return;
+      }
+    }
+  }
+
+  function giveCoin(id, amount) {
+    for (var i = 0; i < state.students.length; i++) {
+      var st = state.students[i];
+      if (st.id === id) {
+        st.coins += amount;
+        showToast(st.name + "ga +" + amount + " Coin berildi!");
+        renderAll();
+        return;
+      }
+    }
+  }
+
+  function generateAIHomework() {
+    var samples = [
+      "Speaking Part 2: O'zingiz o'qigan eng foydali kitob haqida 2 daqiqalik audio javob yuboring (+20 Coin).",
+      "Listening & Vocabulary: Bugungi darsdagi 15 ta yangi so'z ishtirokida 10 ta savollik mini-testni yeching.",
+      "Reading Practice: True/False/Not Given strategiyasi bo'yicha 2-matnni tahlil qiling."
+    ];
+    state.aiHomework = samples[Math.floor(Math.random() * samples.length)];
+    showToast("AI yangi uyga vazifa va test yaratdi!");
+    renderAll();
+  }
+
+  function buyMarketItem(id) {
+    var item = null;
+    for (var i = 0; i < state.marketItems.length; i++) {
+      if (state.marketItems[i].id === id) {
+        item = state.marketItems[i];
+        break;
+      }
+    }
+    var st = state.students[0];
+    if (!item || !st) return;
+    if (st.coins < item.price) {
+      showToast("Coin yetarli emas! Yana darslarda faol qatnashing.");
+      return;
+    }
+    st.coins -= item.price;
+    showToast("Tabriklaymiz! '" + item.title + "' xarid qilindi.");
+    renderAll();
+  }
+
+  function payCourse(provider) {
+    state.students[0].balance += 450000;
+    state.totalRevenue += 450000;
+    showToast(provider + " orqali 450 000 so'm to'lov qabul qilindi!");
+    renderAll();
+  }
+
+  function notifyParent(id) {
+    for (var i = 0; i < state.students.length; i++) {
+      if (state.students[i].id === id) {
+        showToast(state.students[i].name + "ning ota-onasiga Telegram bot orqali xabar yuborildi.");
+        return;
+      }
+    }
+  }
+
+  function advanceLead(id) {
+    for (var i = 0; i < state.leads.length; i++) {
+      var lead = state.leads[i];
+      if (lead.id === id) {
+        if (lead.status === 'Yangi ariza') {
+          lead.status = 'Sinov darsida';
+          showToast(lead.name + " sinov darsiga yozildi!");
+        } else {
+          showToast(lead.name + " allaqachon sinov darsida.");
+        }
+        renderAll();
+        return;
+      }
+    }
+  }
+
+  function openLeadModal() {
+    var m = document.getElementById('lead-modal');
+    if (!m) return;
+    m.classList.remove('hidden');
+    m.classList.add('flex');
+  }
+
+  function closeLeadModal() {
+    var m = document.getElementById('lead-modal');
+    if (!m) return;
+    m.classList.add('hidden');
+    m.classList.remove('flex');
+  }
+
+  function addLead() {
+    var nameEl = document.getElementById('lead-name');
+    var phoneEl = document.getElementById('lead-phone');
+    var courseEl = document.getElementById('lead-course');
+    if (!nameEl) return;
+    var name = nameEl.value.trim();
+    var phone = phoneEl ? phoneEl.value.trim() : '';
+    var course = courseEl ? courseEl.value : 'IELTS Intensive';
+    if (!name) return;
+    state.leads.unshift({
+      id: Date.now(),
+      name: name,
+      phone: phone || '+998 90 000 00 00',
+      course: course,
+      source: 'Telegram',
+      status: 'Yangi ariza'
+    });
+    nameEl.value = '';
+    if (phoneEl) phoneEl.value = '';
+    closeLeadModal();
+    showToast("Yangi lid voronkaga qo'shildi!");
+    renderAll();
+  }
+
+  function setText(id, val) {
+    var el = document.getElementById(id);
+    if (el) el.textContent = val;
+  }
+
+  function setHtml(id, val) {
+    var el = document.getElementById(id);
+    if (el) el.innerHTML = val;
+  }
+
+  function renderAll() {
+    try {
+      var riskCount = 0;
+      for (var r = 0; r < state.students.length; r++) {
+        if (state.students[r].missed >= 2) riskCount++;
+      }
+
+      setText('kpi-students', String(state.students.length + 344));
+      setText('kpi-revenue', formatSum(state.totalRevenue));
+      setText('kpi-salary', formatSum(state.teacherSalary));
+      setText('kpi-risk', riskCount + ' ta');
+      setText('teacher-salary-mini', formatSum(state.teacherSalary));
+      setText('leads-count-badge', state.leads.length + ' ta lid');
+
+      var adminStudentsHtml = '';
+      for (var i = 0; i < state.students.length; i++) {
+        var st = state.students[i];
+        var atRisk = st.missed >= 2;
+        adminStudentsHtml +=
+          '<div class="p-3.5 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between gap-3 ' + (atRisk ? 'bg-rose-50/50 border-rose-200' : 'bg-slate-50 border-slate-200/70') + '">' +
+            '<div>' +
+              '<div class="flex items-center gap-2">' +
+                '<span class="font-bold text-sm text-slate-900">' + st.name + '</span>' +
+                '<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full ' + (atRisk ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700') + '">' +
+                  (atRisk ? (st.missed + ' ta dars qoldirdi') : 'Faol') +
+                '</span>' +
+              '</div>' +
+              '<p class="text-xs text-slate-500 mt-0.5">' + st.group + ' &bull; Balans: ' + formatSum(st.balance) + '</p>' +
+            '</div>' +
+            '<button type="button" data-action="notify-parent" data-id="' + st.id + '" class="text-xs font-semibold px-3 py-2 rounded-xl bg-white border border-slate-200 hover:border-indigo-300 text-indigo-600 shadow-sm transition shrink-0">' +
+              'Ota-onaga Telegram xabar' +
+            '</button>' +
+          '</div>';
+      }
+      setHtml('admin-students-list', adminStudentsHtml);
+
+      var adminLeadsHtml = '';
+      for (var j = 0; j < state.leads.length; j++) {
+        var lead = state.leads[j];
+        var isTrial = lead.status === 'Sinov darsida';
+        adminLeadsHtml +=
+          '<div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70 flex items-center justify-between gap-3">' +
+            '<div>' +
+              '<div class="flex items-center gap-2">' +
+                '<span class="font-bold text-sm text-slate-900">' + lead.name + '</span>' +
+                '<span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-200 text-slate-700">' + lead.source + '</span>' +
+              '</div>' +
+              '<p class="text-xs text-slate-500 mt-0.5">' + lead.course + ' &bull; ' + lead.phone + '</p>' +
+            '</div>' +
+            '<button type="button" data-action="advance-lead" data-id="' + lead.id + '" class="text-xs font-semibold px-3 py-1.5 rounded-lg transition ' + (isTrial ? 'bg-emerald-100 text-emerald-700' : 'bg-indigo-600 text-white hover:bg-indigo-500') + '">' +
+              lead.status +
+            '</button>' +
+          '</div>';
+      }
+      setHtml('admin-leads-list', adminLeadsHtml);
+
+      var teacherStudentsHtml = '';
+      for (var k = 0; k < state.students.length; k++) {
+        var tst = state.students[k];
+        teacherStudentsHtml +=
+          '<div class="p-3 rounded-2xl border border-slate-200/80 bg-slate-50/70 flex items-center justify-between gap-2">' +
+            '<div>' +
+              '<p class="text-sm font-bold text-slate-900">' + tst.name + '</p>' +
+              '<p class="text-[11px] text-slate-500">Jami: <span class="font-bold text-amber-600">' + tst.coins + ' Coin</span></p>' +
+            '</div>' +
+            '<div class="flex items-center gap-1.5">' +
+              '<button type="button" data-action="toggle-att" data-id="' + tst.id + '" class="px-2.5 py-1.5 rounded-xl text-xs font-bold transition ' + (tst.present ? 'bg-emerald-500 text-white' : 'bg-rose-100 text-rose-700') + '">' +
+                (tst.present ? 'Keldi ✓' : 'Kelmadi ✕') +
+              '</button>' +
+              '<button type="button" data-action="give-coin" data-id="' + tst.id + '" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-amber-400 hover:bg-amber-300 text-slate-900 transition active:scale-95">' +
+                '+10 🪙' +
+              '</button>' +
+            '</div>' +
+          '</div>';
+      }
+      setHtml('teacher-students-list', teacherStudentsHtml);
+
+      setText('ai-homework-teacher', state.aiHomework);
+      setText('ai-homework-student', state.aiHomework);
+
+      var s0 = state.students[0];
+      setText('student-name-header', s0.name);
+      setHtml('student-coins-header', s0.coins + ' 🪙');
+
+      var marketHtml = '';
+      for (var m = 0; m < state.marketItems.length; m++) {
+        var item = state.marketItems[m];
+        marketHtml +=
+          '<div class="p-3 rounded-2xl border border-slate-200 bg-white flex flex-col justify-between gap-2">' +
+            '<div>' +
+              '<div class="text-2xl">' + item.icon + '</div>' +
+              '<p class="text-xs font-bold text-slate-900 mt-1">' + item.title + '</p>' +
+              '<p class="text-[11px] font-semibold text-amber-600">' + item.price + ' Coin</p>' +
+            '</div>' +
+            '<button type="button" data-action="buy-item" data-id="' + item.id + '" class="w-full py-1.5 rounded-xl text-xs font-bold bg-slate-900 hover:bg-indigo-600 text-white transition">' +
+              'Almashtirish' +
+            '</button>' +
+          '</div>';
+      }
+      setHtml('student-market-grid', marketHtml);
+
+      setText('parent-child-name', s0.name);
+      setHtml('parent-attendance', s0.present ? 'Darsda qatnashdi ✓' : 'Darsga kelmadi ✕');
+      setText('parent-coins', s0.coins + " Coin yig'gan");
+      var balEl = document.getElementById('parent-balance');
+      if (balEl) {
+        balEl.textContent = formatSum(s0.balance);
+        balEl.className = 'text-xl font-extrabold ' + (s0.balance < 0 ? 'text-rose-600' : 'text-slate-900');
+      }
+    } catch (e) {}
+  }
+
+  document.addEventListener('click', function (ev) {
+    var target = ev.target;
+    if (!target || !target.closest) return;
+
+    var roleBtn = target.closest('.role-btn');
+    if (roleBtn) {
+      var r = roleBtn.getAttribute('data-role');
+      if (r) {
+        ev.preventDefault();
+        switchRole(r);
+        return;
+      }
+    }
+
+    var actionBtn = target.closest('[data-action]');
+    if (actionBtn) {
+      var action = actionBtn.getAttribute('data-action');
+      var id = Number(actionBtn.getAttribute('data-id'));
+      if (action === 'notify-parent') notifyParent(id);
+      else if (action === 'advance-lead') advanceLead(id);
+      else if (action === 'toggle-att') toggleAttendance(id);
+      else if (action === 'give-coin') giveCoin(id, 10);
+      else if (action === 'buy-item') buyMarketItem(id);
+      else if (action === 'open-lead') openLeadModal();
+      else if (action === 'close-lead') closeLeadModal();
+      else if (action === 'add-lead') addLead();
+      else if (action === 'gen-hw') generateAIHomework();
+      else if (action === 'pay-click') payCourse('Click');
+      else if (action === 'pay-payme') payCourse('Payme');
+      else if (action === 'receipt') showToast('Elektron chek Telegram botga yuborildi!');
+    }
+  });
+
+  window.switchRole = switchRole;
+  window.openLeadModal = openLeadModal;
+  window.closeLeadModal = closeLeadModal;
+  window.addLead = addLead;
+  window.generateAIHomework = generateAIHomework;
+  window.payCourse = payCourse;
+
+  renderAll();
+})();
+</script>
+</body>
+</html>
